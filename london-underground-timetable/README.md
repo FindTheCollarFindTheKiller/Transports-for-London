@@ -30,9 +30,11 @@ This application provides a timetable for the London Underground with the follow
 
 A native Android wrapper (Capacitor) is included in the `android/` directory. It loads the backend configured via `server.url` in `capacitor.config.json`.
 
+Android builds require Android Studio, the Android SDK, JDK 21 or newer, and Node.js 24 or newer.
+
 ```bash
 npm run android:sync   # sync web assets into the Android project
-npm run android:open   # open in Android Studio (requires Android SDK + JDK 17+)
+npm run android:open   # open in Android Studio
 ```
 
 Build a debug APK with `cd android && ./gradlew assembleDebug`. See the repository root README for details.

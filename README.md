@@ -106,7 +106,8 @@ The app can be built as a native Android application using [Capacitor](https://c
 ### Prerequisites
 
 - [Android Studio](https://developer.android.com/studio) (includes the Android SDK)
-- JDK 17 or newer
+- JDK 21 or newer
+- Node.js 24 or newer
 
 ### Build and run
 
