@@ -1,0 +1,12 @@
+{
+  "appId": "com.archadiaresearch.tfltrains",
+  "appName": "TfL Trains",
+  "webDir": "public",
+  "server": {
+    "url": "https://tfltrains.archadiaresearch.com",
+    "cleartext": false
+  },
+  "android": {
+    "backgroundColor": "#0f172a"
+  }
+}
