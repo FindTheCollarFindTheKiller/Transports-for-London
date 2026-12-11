@@ -185,7 +185,7 @@ let lastStopSearchUpdate = {};
 let lastJourneyPlanUpdate = {};
 const CACHE_DURATION = 600000; // 10 minutes (increased from 5 to reduce API calls)
 const LINE_STATUS_CACHE_DURATION = 120000; // 2 minutes (increased from 1 minute)
-const STOP_SEARCH_CACHE_DURATION = 600000; // 10 minutes (unchanged - already 5 minutes)
+const STOP_SEARCH_CACHE_DURATION = 600000; // 10 minutes
 const ALL_ARRIVALS_CACHE_DURATION = 30000; // 30 seconds (increased from 15s)
 const JOURNEY_PLAN_CACHE_DURATION = 120000; // 2 minutes
 
@@ -284,24 +284,6 @@ async function fetchAllArrivals(forceRefresh = false) {
 
 const lineRouteCache = new Map();
 const ROUTE_CACHE_DURATION = 600000; // 10 minutes
-
-async function loadTubeLines() {
-  const now = Date.now();
-  if (!cachedLines || (now - lastLinesUpdate) > CACHE_DURATION) {
-    console.log('Fetching lines from TfL API...');
-    try {
-      cachedLines = await makeApiRequest('/Line/Mode/tube,overground');
-      lastLinesUpdate = now;
-      console.log(`Successfully fetched ${cachedLines.length} lines from TfL`);
-    } catch (apiError) {
-      console.log('TfL API unavailable, using local data');
-      const stations = require('./public/stations.json');
-      cachedLines = Object.keys(stations).map(line => ({ name: line, id: line.toLowerCase() }));
-      lastLinesUpdate = now;
-    }
-  }
-  return cachedLines;
-}
 
 // Middleware
 app.use(express.json());
@@ -1097,11 +1079,7 @@ app.get('/api/journey-plan', async (req, res) => {
 });
 
 function normalizeCrowding(crowding) {
-  if (!crowding || typeof crowding !== 'object') {
-    return 'Moderate';
-  }
-  // TfL crowding data might be in different format
-  // For now, return moderate as default
+  // TfL crowding data is not currently mapped; default to 'Moderate'
   return 'Moderate';
 }
 
@@ -1146,8 +1124,7 @@ async function fetchLiveTfLTrains(forceRefresh = false) {
 
     if (!Array.isArray(allArrivals) || allArrivals.length === 0) {
       console.log('No arrivals from TfL, using fallback data');
-      const fallback = require('./public/trains-tracking.json');
-      return fallback.trains;
+      return localTrainsTracking.trains;
     }
 
     const trains = allArrivals

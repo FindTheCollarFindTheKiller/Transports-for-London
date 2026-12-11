@@ -26,6 +26,19 @@ This application provides a timetable for the London Underground with the follow
 3. Run the application using `npm start`.
 4. Open your browser to `http://localhost:3000`.
 
+### Android
+
+A native Android wrapper (Capacitor) is included in the `android/` directory. It loads the backend configured via `server.url` in `capacitor.config.json`.
+
+Android builds require Android Studio, the Android SDK, JDK 21 or newer, and Node.js 24 or newer.
+
+```bash
+npm run android:sync   # sync web assets into the Android project
+npm run android:open   # open in Android Studio
+```
+
+Build a debug APK with `cd android && ./gradlew assembleDebug`. See the repository root README for details.
+
 ## Usage
 
 - **Lines & Timetables Tab**: Select a line to view stations and timetables
